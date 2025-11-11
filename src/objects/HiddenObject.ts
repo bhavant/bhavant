@@ -44,13 +44,21 @@ export class HiddenObject extends Phaser.GameObjects.Container {
     // Add hover effect
     this.on('pointerover', () => {
       if (!this.found) {
-        this.sprite.setTint(0xffff00);
+        if (this.sprite instanceof Phaser.GameObjects.Sprite) {
+          this.sprite.setTint(0xffff00);
+        } else {
+          this.sprite.setFillStyle(0xffff00);
+        }
       }
     });
 
     this.on('pointerout', () => {
       if (!this.found) {
-        this.sprite.clearTint();
+        if (this.sprite instanceof Phaser.GameObjects.Sprite) {
+          this.sprite.clearTint();
+        } else {
+          this.sprite.setFillStyle(0xff6b6b);
+        }
       }
     });
 
@@ -70,7 +78,11 @@ export class HiddenObject extends Phaser.GameObjects.Container {
     this.disableInteractive();
 
     // Visual feedback
-    this.sprite.setTint(0x00ff00);
+    if (this.sprite instanceof Phaser.GameObjects.Sprite) {
+      this.sprite.setTint(0x00ff00);
+    } else {
+      this.sprite.setFillStyle(0x00ff00);
+    }
 
     // Animate
     this.scene.tweens.add({
